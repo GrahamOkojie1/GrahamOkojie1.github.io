@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Montara FC Recruitment Database | Graham Okojie</title>
+  <meta name="description" content="Case study: a football recruitment database designed in MySQL and MongoDB, with SQL analysis of the scouting pipeline, value for money and scout ratings.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Montara FC Recruitment Database | Graham Okojie">
+  <meta property="og:description" content="The same recruitment workflow modelled in MySQL and MongoDB, then queried to find gaps in the signing pipeline.">
+  <meta property="og:url" content="https://grahamokojie1.github.io/projects/montara-fc-recruitment.html">
+  <meta property="og:image" content="https://grahamokojie1.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
+      Graham Okojie
+    </a>
+    <ul class="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
+      <li><a href="../index.html#projects">All projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← Back to projects</a>
+      <div style="margin-top:22px"><span class="eyebrow">Case study · SQL and databases</span></div>
+      <h1>Montara FC recruitment database</h1>
+      <p class="pitch">One football recruitment workflow, designed twice: as a relational database in MySQL and as a document database in MongoDB. I then used SQL to show the recruitment team where its signing pipeline has gaps.</p>
+
+      <div class="facts">
+        <div class="fact"><small>Role</small><b>Database designer and analyst</b></div>
+        <div class="fact"><small>Tools</small><b>MySQL 8.4, MongoDB, SQL, mongosh</b></div>
+        <div class="fact"><small>Data</small><b>35 players, 20 scouting reports, 12 shortlist entries</b></div>
+        <div class="fact"><small>Model</small><b>7 tables, 4 collections</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-cover"><img src="../assets/projects/montara-fc/cover.png" alt="Grouped bar chart by position of players in the pool, players scouted and players in the active pipeline. Centre back, goalkeeper and right back have nobody in the active pipeline." width="1800" height="750"></div>
+  </div>
+
+  <div class="wrap cs-body">
+    <nav class="toc" aria-label="On this page">
+      <a href="#problem" style="--tc: var(--c1)">Problem</a>
+      <a href="#data" style="--tc: var(--c2)">Data</a>
+      <a href="#approach" style="--tc: var(--c4)">Approach</a>
+      <a href="#charts" style="--tc: var(--c5)">The analysis</a>
+      <a href="#insights" style="--tc: var(--c6)">Insights</a>
+      <a href="#impact" style="--tc: var(--c1)">Recommendations</a>
+    </nav>
+
+    <article>
+      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+        <h2>Problem</h2>
+        <p>Montara FC is a fictional club whose recruitment team tracks prospective signings in spreadsheets. Scouting reports, performance numbers and shortlist decisions sit in different places, so simple questions are slow to answer: who are our best-value targets, which scouts rate players differently, and which positions have nobody in the pipeline?</p>
+        <p>The goal was to design a database that keeps this information consistent, compare a relational and a document design for the same workflow, and use it to answer those questions.</p>
+      </section>
+
+      <section class="cs-section" id="data" style="--sc: var(--c2)">
+        <h2>Data</h2>
+        <ul>
+          <li><b>Source:</b> educational test data built for the Database Management module of a PGDip in Business Analytics at Atlantic Technological University, Galway. Player, club and league names are real, but every rating, market value, statistic and recruitment decision is illustrative. None of it is an assessment of a real player.</li>
+          <li><b>Size:</b> 10 leagues, 21 clubs, 5 scouts and 35 players, with 35 season performance records, 20 scouting reports and 12 shortlist entries.</li>
+          <li><b>Business rules:</b> valid positions only, potential rating from 1 to 10, starts can't exceed appearances, and a player can appear only once per recruitment window.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+        <h2>Approach</h2>
+        <ul>
+          <li><b>Relational design in MySQL.</b> Seven tables with primary keys, foreign keys, unique constraints and CHECK constraints, so the database itself enforces the business rules.</li>
+          <li><b>Document design in MongoDB.</b> A hybrid model: each player document embeds its own performance, scouting reports and shortlist history, while clubs, leagues and scouts are shared and referenced. Position-specific fields, such as saves for goalkeepers and expected goals for strikers, show the flexibility of documents.</li>
+          <li><b>Migration and validation.</b> Rebuilt a clean MySQL seed from the MongoDB exports so both models hold the same records, added unique indexes and a JSON Schema validator in MongoDB, and tested insert, update and delete operations in both.</li>
+          <li><b>Analysis.</b> Wrote read-only SQL queries for the recruitment team's questions: pipeline status, scouting coverage, value for money and scout calibration.</li>
+        </ul>
+        <figure class="shot wide" style="margin:18px 0">
+          <img src="../assets/projects/montara-fc/model.png" alt="Side-by-side diagram. Left: seven MySQL tables (league, club, scout, player, performance, scouting report, shortlist) linked by foreign keys. Right: a MongoDB players document with embedded performance, scouting report and shortlist arrays, referencing clubs, leagues and scouts collections." width="1800" height="750" loading="lazy">
+          <figcaption><b>Two models, one workflow.</b> MySQL splits the data into seven linked tables. MongoDB keeps each player's history inside one document.</figcaption>
+        </figure>
+        <pre class="snippet"><code>SELECT P.Position,
+       ROUND(AVG(SR.PotentialRating) /
+             (AVG(SR.EstimatedMarketValue) / 1000000), 2) AS PotentialPerEURm
+FROM SCOUTING_REPORT SR
+JOIN PLAYER P ON P.PlayerID = SR.PlayerID
+GROUP BY P.Position
+ORDER BY PotentialPerEURm DESC;</code></pre>
+      </section>
+
+      <section class="cs-section" id="charts" style="--sc: var(--c5); max-width:none">
+        <h2>The analysis</h2>
+        <p>These charts are drawn in this site's colours from the results of the project's SQL queries.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../assets/projects/montara-fc/pipeline.png" alt="Horizontal bar chart of shortlist entries by status: Active 6, Under review 3, Signed 1, Rejected 1, Withdrawn 1" width="1200" height="750" loading="lazy">
+            <figcaption><b>Shortlist pipeline.</b> Of 12 shortlist entries, 6 are active and 3 under review. One player has signed.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/montara-fc/value.png" alt="Horizontal bar chart of potential rating per €1m by position. Defensive midfielders lead at 0.93, attacking midfielders are lowest at 0.19" width="1200" height="750" loading="lazy">
+            <figcaption><b>Value for money.</b> Defensive midfielders give 0.93 rating points per €1m of estimated value, about five times more than attacking midfielders (0.19).</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="../assets/projects/montara-fc/scouts.png" alt="Horizontal bar chart of how often each scout recommends Shortlist: Murphy 86% of 7 reports, Carter 33% of 6, Rossi 0% of 4, Okafor 100% of 2, Fernandez 0% of 1" width="1200" height="750" loading="lazy">
+            <figcaption><b>Scout calibration.</b> One scout recommended "Shortlist" in 6 of 7 reports, another in 0 of 4, even though their average ratings were close (8.7 and 8.3).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+        <h2>Insights</h2>
+        <div class="insights">
+          <div class="insight"><b>20 of 35</b><span>targets have never been scouted</span></div>
+          <div class="insight"><b>0</b><span>active targets at centre back, right back or goalkeeper</span></div>
+          <div class="insight"><b>0.93</b><span>rating points per €1m for defensive midfielders, the best value</span></div>
+        </div>
+        <ul>
+          <li>Only 15 of the 35 players in the database (43%) have a scouting report behind them.</li>
+          <li>The pool holds 8 centre backs, but none of them is active or under review, and there are no left backs in the pool at all.</li>
+          <li>Three of the five players with two reports got one "Monitor" and one "Shortlist", so second opinions often split.</li>
+          <li>MongoDB answered "show me everything on this player" in a single read. MySQL was better for the cross-entity reporting above and for enforcing the rules.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="impact" style="--sc: var(--c1)">
+        <h2>Recommendations</h2>
+        <ul>
+          <li><b>Scout the gap positions first.</b> Prioritise the unscouted centre backs, goalkeepers and right backs before the next window.</li>
+          <li><b>Calibrate the scouts.</b> Agree a shared rubric for what "Shortlist" means and review the split recommendations together.</li>
+          <li><b>Bring value into the shortlist meeting.</b> Add potential per €1m to the meeting pack so budget conversations start from the same numbers.</li>
+        </ul>
+        <p>These findings come from a small, illustrative dataset. They show how the database supports recruitment decisions, not real advice on any player.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+          <!-- EDIT: link to the project's GitHub repository once it exists -->
+          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="../index.html#projects">More projects</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Graham Okojie. All rights reserved.</span>
+    <a href="../index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>

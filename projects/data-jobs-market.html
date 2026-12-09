@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Data Jobs Market and Salary Analysis | Graham Okojie</title>
+  <meta name="description" content="Case study: a six-page Power BI report analysing 478,895 data job adverts from 2024 for demand, reported pay, degree mentions, remote work and geography.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Data Jobs Market and Salary Analysis | Graham Okojie">
+  <meta property="og:description" content="A six-page Power BI report on 478,895 data job adverts from 2024.">
+  <meta property="og:url" content="https://grahamokojie1.github.io/projects/data-jobs-market.html">
+  <meta property="og:image" content="https://grahamokojie1.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
+      Graham Okojie
+    </a>
+    <ul class="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
+      <li><a href="../index.html#projects">All projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← Back to projects</a>
+      <div style="margin-top:22px"><span class="eyebrow">Case study · Power BI</span></div>
+      <h1>Data jobs market and salary analysis</h1>
+      <p class="pitch">An interactive six-page Power BI report that answers the questions a job seeker or hiring team would ask about the data job market: which roles are in demand, what they pay, whether they ask for a degree, how many are remote, and where they are.</p>
+
+      <div class="facts">
+        <div class="fact"><small>Role</small><b>Analyst and report designer</b></div>
+        <div class="fact"><small>Tool</small><b>Microsoft Power BI</b></div>
+        <div class="fact"><small>Report</small><b>6 pages, 15 visuals</b></div>
+        <div class="fact"><small>Data</small><b>478,895 job adverts, 2024</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-cover"><img src="../assets/projects/data-jobs/geography.jpg" alt="Power BI bubble map showing data job postings by country, with the largest bubbles over the United States, India and the United Kingdom" width="1008" height="503"></div>
+  </div>
+
+  <div class="wrap cs-body">
+    <nav class="toc" aria-label="On this page">
+      <a href="#problem" style="--tc: var(--c1)">Problem</a>
+      <a href="#data" style="--tc: var(--c2)">Data</a>
+      <a href="#approach" style="--tc: var(--c4)">Approach</a>
+      <a href="#dashboard" style="--tc: var(--c5)">The report</a>
+      <a href="#insights" style="--tc: var(--c6)">Insights</a>
+      <a href="#limits" style="--tc: var(--c1)">Limitations</a>
+    </nav>
+
+    <article>
+      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+        <h2>Problem</h2>
+        <p>Data job adverts are plentiful but hard to compare. Someone choosing a career path, or a team deciding how to hire, needs to know which roles are most in demand, which pay best, how often employers mention a degree, how common remote work is and which countries have the most openings. The aim was one interactive report that answers all of these and lets the viewer filter by role.</p>
+      </section>
+
+      <section class="cs-section" id="data" style="--sc: var(--c2)">
+        <h2>Data</h2>
+        <ul>
+          <li><b>Source:</b> a flat CSV of job postings (<code>job_postings_flat.csv</code>) supplied for a Business Analytics and Intelligence coursework lab.</li>
+          <li><b>Size:</b> 478,895 postings dated across 2024, one row per advert.</li>
+          <li><b>Key fields:</b> job title, company, country, schedule type, posting date, work-from-home flag, no-degree-mention flag, and reported annual and hourly salary.</li>
+          <li><b>Preparation:</b> set the posting date as Date/Time, salary fields as decimals and flags as TRUE/FALSE. Missing salaries were kept blank, not treated as zero.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+        <h2>Approach</h2>
+        <ul>
+          <li>Used <b>median</b> rather than average salary, so a few extreme adverts don't skew pay by role.</li>
+          <li>Built an overview page with KPI cards for total postings, median annual salary and median hourly salary, then compared demand against pay by role.</li>
+          <li>Added pages for employment characteristics, monthly trends, geography and a detailed job table with a quarterly role matrix.</li>
+          <li>Finished with a Business Insights page that summarises the findings and states the data's limitations in plain language.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="dashboard" style="--sc: var(--c5); max-width:none">
+        <h2>The report</h2>
+        <p>These are screenshots taken while building the report. Visuals cross-filter each other, so selecting a role updates every chart on the page.</p>
+        <!-- To embed the live report later: in Power BI Service use File > Embed report > Publish to web
+             (only for data that is safe to make public), then add:
+             <div class="embed"><div class="embed-frame"><iframe src="https://app.powerbi.com/view?r=YOUR_EMBED_CODE" title="Power BI report" loading="lazy" allowfullscreen></iframe></div></div> -->
+        <div class="gallery">
+          <figure class="shot wide">
+            <img src="../assets/projects/data-jobs/employment.jpg" alt="Employment characteristics page: degree mentions by role, share without a degree mention, degree mention pie, work-from-home donut and schedule treemap" width="1317" height="746" loading="lazy">
+            <figcaption><b>Employment characteristics.</b> Degree mentions by role, the share of postings without one, remote working and schedule types.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/data-jobs/detail.jpg" alt="Detailed job analysis page with a job listings table and a quarterly role matrix" width="1117" height="631" loading="lazy">
+            <figcaption><b>Detailed job analysis.</b> A listings table and a quarterly matrix of postings and median salary by role.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/data-jobs/trends.jpg" alt="Monthly trend chart of postings by role from January to December" width="625" height="563" loading="lazy">
+            <figcaption><b>Job market trends.</b> Monthly postings by role across 2024.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/data-jobs/geography.jpg" alt="Bubble map of data job postings by country" width="1008" height="503" loading="lazy">
+            <figcaption><b>Geographic distribution.</b> Postings by country, with median annual salary in the tooltip.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/data-jobs/overview.jpg" alt="Overview page KPI cards showing 478.895K postings and a median annual salary of 113.25K" width="696" height="405" loading="lazy">
+            <figcaption><b>Overview.</b> KPI cards for total postings and median reported salary.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+        <h2>Insights</h2>
+        <div class="insights">
+          <div class="insight"><b>478,895</b><span>data job adverts analysed from 2024</span></div>
+          <div class="insight"><b>32.52%</b><span>of postings didn't mention a degree</span></div>
+          <div class="insight"><b>13.15%</b><span>were flagged as work from home</span></div>
+        </div>
+        <ul>
+          <li><b>Demand vs pay:</b> Data Engineer was the most advertised role, followed by Data Analyst and Data Scientist. Senior Data Scientist had the highest median reported annual salary, so the most in-demand role was not the best paid.</li>
+          <li><b>Salary:</b> the median reported annual salary was 113,250 and the median hourly rate was 47.62.</li>
+          <li><b>Schedules:</b> full-time roles were by far the most common schedule type.</li>
+          <li><b>Timing:</b> February was the peak month for postings.</li>
+          <li><b>Geography:</b> the United States, India and the United Kingdom had the most postings.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="limits" style="--sc: var(--c1)">
+        <h2>Limitations</h2>
+        <p>Being clear about what the data can't tell you matters as much as the charts. The report's Business Insights page states these caveats.</p>
+        <ul>
+          <li>Only a small share of postings report an annual salary, and medians exclude blanks.</li>
+          <li>Salary currencies aren't confirmed to be consistent across countries, so cross-country pay comparisons need care.</li>
+          <li>No degree mention in an advert doesn't mean a degree isn't required.</li>
+          <li>The work-from-home flag doesn't fully separate onsite, hybrid and remote roles.</li>
+          <li>The data describes collected adverts, not every vacancy in the market.</li>
+        </ul>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+          <!-- EDIT: link to the project's GitHub repository once it exists -->
+          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="../index.html#projects">More projects</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Graham Okojie. All rights reserved.</span>
+    <a href="../index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>

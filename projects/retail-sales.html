@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retail Sales Intelligence | Graham Okojie</title>
+  <meta name="description" content="Case study: a Python analysis of 384 retail transactions from 2025 comparing regions, product categories, monthly revenue and discounting.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Retail Sales Intelligence | Graham Okojie">
+  <meta property="og:description" content="Python, pandas and Matplotlib analysis of 384 retail transactions, with business recommendations.">
+  <meta property="og:url" content="https://grahamokojie1.github.io/projects/retail-sales.html">
+  <meta property="og:image" content="https://grahamokojie1.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
+      Graham Okojie
+    </a>
+    <ul class="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
+      <li><a href="../index.html#projects">All projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← Back to projects</a>
+      <div style="margin-top:22px"><span class="eyebrow">Case study · Python</span></div>
+      <h1>Retail sales intelligence</h1>
+      <p class="pitch">A Python analysis that turns a year of retail transactions into six charts and two clear recommendations: where revenue is falling behind, and which product categories need a closer look at pricing and mix.</p>
+
+      <div class="facts">
+        <div class="fact"><small>Role</small><b>Analyst</b></div>
+        <div class="fact"><small>Tools</small><b>Python, pandas, Matplotlib, Colab</b></div>
+        <div class="fact"><small>Data</small><b>384 transactions, 2025</b></div>
+        <div class="fact"><small>Total revenue</small><b>€492,594.60</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-cover"><img src="../assets/projects/retail-sales/monthly.png" alt="Line chart of monthly revenue in 2025, rising from about €34.8k in January to €46.2k in December" width="1800" height="750"></div>
+  </div>
+
+  <div class="wrap cs-body">
+    <nav class="toc" aria-label="On this page">
+      <a href="#problem" style="--tc: var(--c1)">Problem</a>
+      <a href="#data" style="--tc: var(--c2)">Data</a>
+      <a href="#approach" style="--tc: var(--c4)">Approach</a>
+      <a href="#charts" style="--tc: var(--c5)">The charts</a>
+      <a href="#insights" style="--tc: var(--c6)">Insights</a>
+      <a href="#impact" style="--tc: var(--c1)">Recommendations</a>
+    </nav>
+
+    <article>
+      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+        <h2>Problem</h2>
+        <p>A retail business wants to know how its sales are really performing. Which regions and product categories bring in the most revenue? Is revenue growing through the year? Do discounts lead to bigger sales? The goal was to answer these with clear visuals and turn the answers into decisions management could act on.</p>
+      </section>
+
+      <section class="cs-section" id="data" style="--sc: var(--c2)">
+        <h2>Data</h2>
+        <ul>
+          <li><b>Source:</b> a simulated retail sales dataset supplied for the Business Analytics and Intelligence module (CA1.2) of a PGDip in Business Analytics at Atlantic Technological University, Galway. It is not real commercial data.</li>
+          <li><b>Size:</b> 384 transactions from 8 January to 22 December 2025, with 96 in each of four regions and four product categories.</li>
+          <li><b>Fields:</b> order ID, order date, region, product category, units sold, unit price, discount rate and revenue (EUR).</li>
+          <li><b>Quality:</b> no missing values or duplicate rows. The order date was stored as text and was converted to a date for monthly analysis.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+        <h2>Approach</h2>
+        <ul>
+          <li>Loaded and inspected the CSV with pandas, then checked for missing values and duplicates.</li>
+          <li>Converted <code>Order_Date</code> to a date using the day/month/year format.</li>
+          <li>Ran descriptive statistics. The average transaction was 20.5 units at €69.18 per unit with a 6.6% discount, giving €1,282.80 in revenue.</li>
+          <li>Grouped revenue and units by region, category and month, built six charts and wrote an interpretation of each one.</li>
+        </ul>
+        <pre class="snippet"><code>monthly_revenue = df.groupby(
+    df['Order_Date'].dt.to_period('M')
+)['Revenue_EUR'].sum()</code></pre>
+      </section>
+
+      <section class="cs-section" id="charts" style="--sc: var(--c5); max-width:none">
+        <h2>The charts</h2>
+        <p>These six charts are redrawn in this site's colours from the project dataset. They show the same figures as the original notebook charts.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../assets/projects/retail-sales/region.png" alt="Bar chart of revenue by region: West €131,359, South €125,020, East €124,496, North €111,719" width="1200" height="750" loading="lazy">
+            <figcaption><b>Revenue by region.</b> West led with €131,358.50 and North trailed at €111,719.45, although every region had 96 transactions.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/retail-sales/category.png" alt="Bar chart of revenue by category: Electronics €171,154, Sports €119,570, Home €119,145, Clothing €82,726" width="1200" height="750" loading="lazy">
+            <figcaption><b>Revenue by category.</b> Electronics earned €171,154.20, more than double Clothing's €82,726.00.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/retail-sales/units.png" alt="Bar chart of units sold by category: Sports 2,156, Clothing 2,091, Home 1,957, Electronics 1,660" width="1200" height="750" loading="lazy">
+            <figcaption><b>Units sold.</b> Sports sold the most units (2,156) and Electronics the fewest (1,660).</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/projects/retail-sales/contribution.png" alt="Donut chart of revenue share: Electronics 34.7%, Sports 24.3%, Home 24.2%, Clothing 16.8%" width="1050" height="900" loading="lazy">
+            <figcaption><b>Revenue contribution.</b> Electronics made up 34.7% of revenue, then Sports at 24.3%, Home at 24.2% and Clothing at 16.8%.</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="../assets/projects/retail-sales/discount.png" alt="Scatter plot of discount rate against transaction revenue, coloured by category, showing no clear linear pattern" width="1200" height="750" loading="lazy">
+            <figcaption><b>Discount vs revenue.</b> There's no obvious straight-line relationship, so discounts alone don't explain why some transactions are bigger than others.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+        <h2>Insights</h2>
+        <div class="insights">
+          <div class="insight"><b>+32.6%</b><span>monthly revenue growth, from January to December</span></div>
+          <div class="insight"><b>34.7%</b><span>of revenue came from Electronics, despite it selling the fewest units</span></div>
+          <div class="insight"><b>€19,639</b><span>less revenue in North than West, from the same number of transactions</span></div>
+        </div>
+        <ul>
+          <li>Revenue climbed from €34,831.80 in January to €46,199.95 in December, with small dips in April, June and October. The trend shows growth but doesn't explain its cause.</li>
+          <li>Electronics earned the most from the fewest units, which points to higher unit prices. Clothing sold the second-most units but earned the least revenue.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="impact" style="--sc: var(--c1)">
+        <h2>Recommendations</h2>
+        <ul>
+          <li><b>Investigate the North region.</b> Compare its average transaction value, product mix, pricing and discounting with the West to find out why revenue is lower.</li>
+          <li><b>Review category pricing and product mix.</b> Keep Electronics well stocked and monitor demand, and look into why high Clothing volumes produce the lowest revenue.</li>
+        </ul>
+        <p>These are descriptive findings from simulated data. They highlight where to look next, but don't prove cause and effect or show profitability.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+          <!-- EDIT: link to the project's GitHub repository once it exists -->
+          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="../index.html#projects">More projects</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Graham Okojie. All rights reserved.</span>
+    <a href="../index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>

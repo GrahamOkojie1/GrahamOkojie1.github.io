@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- EDIT: copy this file per project, e.g. projects/retail-sales.html, and update the title -->
+  <title>Retail Sales Dashboard | Graham Okojie</title>
+  <meta name="description" content="Case study: how I built a retail sales performance dashboard. Problem, data, approach, insights and impact.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Retail Sales Dashboard | Graham Okojie">
+  <meta property="og:image" content="https://grahamokojie1.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
+      Graham Okojie
+    </a>
+    <ul class="nav-links" id="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
+      <li><a href="../index.html#projects">All projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← Back to projects</a>
+      <div style="margin-top:22px"><span class="eyebrow">Case study · Placeholder</span></div>
+      <h1>Retail sales performance dashboard</h1>
+      <p class="pitch">One or two sentences on what you built and why it mattered. Who used it, and what could they do afterwards that they couldn't do before?</p>
+
+      <div class="facts">
+        <div class="fact"><small>Role</small><b>Data analyst (solo)</b></div>
+        <div class="fact"><small>Tools</small><b>SQL, Tableau</b></div>
+        <div class="fact"><small>Timeline</small><b>3 weeks</b></div>
+        <div class="fact"><small>Data</small><b>120k rows, 2 years</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-cover"><img src="../assets/thumbs/sales.svg" alt="Cover image: gradient bar chart of monthly revenue" width="640" height="400"></div>
+  </div>
+
+  <div class="wrap cs-body">
+    <nav class="toc" aria-label="On this page">
+      <a href="#problem" style="--tc: var(--c1)">Problem</a>
+      <a href="#data" style="--tc: var(--c2)">Data</a>
+      <a href="#approach" style="--tc: var(--c4)">Approach</a>
+      <a href="#dashboard" style="--tc: var(--c5)">Dashboard</a>
+      <a href="#insights" style="--tc: var(--c6)">Insights</a>
+      <a href="#impact" style="--tc: var(--c1)">Impact</a>
+    </nav>
+
+    <article>
+      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+        <h2>Problem</h2>
+        <p>What question was the business asking? Describe the situation in plain language and who needed the answer. Keep it to one short paragraph.</p>
+        <p class="todo">TODO: replace with your problem statement</p>
+      </section>
+
+      <section class="cs-section" id="data" style="--sc: var(--c2)">
+        <h2>Data</h2>
+        <p>Where the data came from, how big it was and what state it arrived in.</p>
+        <ul>
+          <li>Source: e.g. Kaggle dataset, company CRM export, public API (link it if public)</li>
+          <li>Size and grain: e.g. 120,000 transactions, one row per order line</li>
+          <li>Quality issues you fixed: duplicates, missing values, inconsistent dates</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+        <h2>Approach</h2>
+        <p>The steps you took and why. Recruiters skim, so a short list works well.</p>
+        <ul>
+          <li>Cleaned and joined tables in SQL</li>
+          <li>Defined KPIs with stakeholders (revenue, margin, target attainment)</li>
+          <li>Prototyped layouts, then built the dashboard with filters by region and product</li>
+        </ul>
+        <!-- Optional code snippet. Delete if not needed. -->
+        <pre class="snippet"><code>SELECT region, DATE_TRUNC('month', order_date) AS month,
+       SUM(revenue) AS revenue
+FROM sales
+GROUP BY 1, 2;</code></pre>
+      </section>
+
+      <!-- ============ EMBEDDED DASHBOARD ============
+           Pick ONE of the iframe options below, paste your link, and delete the placeholder div.
+
+           Tableau Public: open your viz > Share > copy the link, then use:
+             <iframe src="https://public.tableau.com/views/YOUR_WORKBOOK/YOUR_SHEET?:showVizHome=no&:embed=true" title="Tableau dashboard" loading="lazy"></iframe>
+
+           Power BI (Publish to web): File > Embed report > Publish to web, then use:
+             <iframe src="https://app.powerbi.com/view?r=YOUR_EMBED_CODE" title="Power BI report" loading="lazy" allowfullscreen></iframe>
+
+           Streamlit Community Cloud:
+             <iframe src="https://YOUR-APP.streamlit.app/?embed=true" title="Streamlit app" loading="lazy"></iframe>
+      -->
+      <section class="cs-section" id="dashboard" style="--sc: var(--c5); max-width:none">
+        <h2>The dashboard</h2>
+        <p>Have a play with the live version below.</p>
+        <div class="embed">
+          <div class="embed-bar">
+            <span>Tableau Public · interactive</span>
+            <a href="https://public.tableau.com/" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+          <div class="embed-frame">
+            <div class="embed-placeholder">
+              <strong>Your dashboard goes here</strong>
+              <span>Paste a Tableau Public, Power BI or Streamlit iframe (instructions are in the HTML comment above).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+        <h2>Insights</h2>
+        <p>Three findings, each with a number. Lead with the most surprising one.</p>
+        <div class="insights">
+          <div class="insight"><b>+38%</b><span>Example: online revenue growth year on year</span></div>
+          <div class="insight"><b>2 of 9</b><span>Example: regions drove most of the missed target</span></div>
+          <div class="insight"><b>Q4</b><span>Example: margin dipped during discount season</span></div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="impact" style="--sc: var(--c1)">
+        <h2>Impact</h2>
+        <p>What changed because of your work? Time saved, a decision made, a process replaced. If it was a personal project, say what you would recommend and what you learned.</p>
+        <p class="todo">TODO: replace with your impact</p>
+        <div class="contact-row" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1" target="_blank" rel="noopener">View the code</a>
+          <a class="btn" href="../index.html#projects">More projects</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Graham Okojie. All rights reserved.</span>
+    <a href="../index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>
