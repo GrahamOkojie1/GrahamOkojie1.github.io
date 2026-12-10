@@ -1,7 +1,7 @@
 # Graham Okojie · Data analyst portfolio
 
 A static portfolio site (plain HTML + CSS, no build step) that deploys to GitHub Pages at
-**https://grahamokojie1.github.io**.
+**https://grahamokojie.com**.
 
 ## Files
 
@@ -49,7 +49,7 @@ matters most:
    `.github/workflows/deploy.yml` with "Add file > Create new file" and paste the contents in.
 3. In the repo go to **Settings > Pages** and set **Source** to **GitHub Actions**.
 4. Open the **Actions** tab and wait for "Deploy site to GitHub Pages" to go green (re-run it if it ran before step 3).
-5. Visit https://grahamokojie1.github.io and add that link to your LinkedIn (Featured section and Contact info).
+5. Visit https://grahamokojie.com and add that link to your LinkedIn (Featured section and Contact info).
 
 ## Replacing a placeholder project
 
