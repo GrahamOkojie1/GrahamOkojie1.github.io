@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Retail Sales Intelligence | Graham Okojie</title>
   <meta name="description" content="Case study: a Python analysis of 384 retail transactions from 2025 comparing regions, product categories, monthly revenue and discounting.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>try { var savedTheme = localStorage.getItem('site-theme'); if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme); } catch (error) {}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Retail Sales Intelligence | Graham Okojie">
   <meta property="og:description" content="Python, pandas and Matplotlib analysis of 384 retail transactions, with business recommendations.">
@@ -14,32 +15,34 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-
-<header class="site-header">
-  <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="../index.html">
-      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
-      Graham Okojie
-    </a>
-    <ul class="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
-      <li><a href="../index.html#projects">All projects</a></li>
-    </ul>
+<body class="case-page">
+  <a class="skip-link" href="#case-main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="../index.html">Graham Okojie</a>
+  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="../cv.html">CV</a>
   </nav>
+  <div class="header-actions">
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false">Menu</button>
+    <button class="theme-toggle plain-button" type="button" data-theme-toggle aria-label="Switch to dark theme">Dark</button>
+  </div>
 </header>
-
-<main>
-  <section class="cs-hero">
+<main id="case-main">
+  <section class="case-hero">
     <div class="wrap">
-      <a class="back" href="../index.html#projects">← Back to projects</a>
-      <div style="margin-top:22px"><span class="eyebrow">Case study · Python</span></div>
+      <a class="back-link" href="../index.html#work">Back to work</a>
       <h1>Retail sales intelligence</h1>
       <p class="pitch">A Python analysis that turns a year of retail transactions into six charts and two clear recommendations: where revenue is falling behind, and which product categories need a closer look at pricing and mix.</p>
 
-      <div class="facts">
+      <div class="case-facts">
         <div class="fact"><small>Role</small><b>Analyst</b></div>
         <div class="fact"><small>Tools</small><b>Python, pandas, Matplotlib, Colab</b></div>
         <div class="fact"><small>Data</small><b>384 transactions, 2025</b></div>
@@ -48,27 +51,53 @@
     </div>
   </section>
 
+
+  <section class="case-model-wrap" aria-label="Interactive model of monthly retail revenue">
+    <div class="case-model-inner">
+      <div class="model-stage case-model-stage" data-sales-model aria-label="Interactive model of monthly retail sales">
+        <div class="static-model" data-fallback role="img" aria-label="Electronics revenue by month">
+          <div class="static-bars" aria-hidden="true"><span class="bar-01"></span><span class="bar-02"></span><span class="bar-03"></span><span class="bar-04"></span><span class="bar-05"></span><span class="bar-06"></span><span class="bar-07"></span><span class="bar-08"></span><span class="bar-09"></span><span class="bar-10"></span><span class="bar-11"></span><span class="bar-12"></span></div>
+          <div class="static-months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        </div>
+      </div>
+      <div class="case-model-controls">
+        <fieldset class="view-switch">
+          <legend>Show revenue by</legend>
+          <label><input type="radio" name="sales-view" value="category" data-view="category" checked><span>Category</span></label>
+          <label><input type="radio" name="sales-view" value="region" data-view="region"><span>Region</span></label>
+        </fieldset>
+        <div class="camera-controls" aria-label="Model camera view">
+          <button type="button" data-camera-control="overview">Overview</button>
+          <button type="button" data-camera-control="months">Months</button>
+          <button type="button" data-camera-control="rows">Rows</button>
+        </div>
+      </div>
+      <p class="case-model-readout" data-case-readout aria-live="polite">€492,595 across 2025</p>
+      <p class="case-model-hint" data-model-hint>Drag to turn it. Pick a column to read the month.</p>
+    </div>
+  </section>
+
   <div class="wrap">
-    <div class="cs-cover"><img src="../assets/projects/retail-sales/monthly.png" alt="Line chart of monthly revenue in 2025, rising from about €34.8k in January to €46.2k in December" width="1800" height="750"></div>
+    <div class="case-cover"><img src="../assets/projects/retail-sales/monthly.png" alt="Line chart of monthly revenue in 2025, rising from about €34.8k in January to €46.2k in December" width="1800" height="750"></div>
   </div>
 
-  <div class="wrap cs-body">
+  <div class="case-layout">
     <nav class="toc" aria-label="On this page">
-      <a href="#problem" style="--tc: var(--c1)">Problem</a>
-      <a href="#data" style="--tc: var(--c2)">Data</a>
-      <a href="#approach" style="--tc: var(--c4)">Approach</a>
-      <a href="#charts" style="--tc: var(--c5)">The charts</a>
-      <a href="#insights" style="--tc: var(--c6)">Insights</a>
-      <a href="#impact" style="--tc: var(--c1)">Recommendations</a>
+      <a href="#problem">Problem</a>
+      <a href="#data">Data</a>
+      <a href="#approach">Approach</a>
+      <a href="#charts">The charts</a>
+      <a href="#insights">Insights</a>
+      <a href="#impact">Recommendations</a>
     </nav>
 
-    <article>
-      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+    <article class="case-article">
+      <section class="cs-section" id="problem">
         <h2>Problem</h2>
         <p>A retail business wants to know how its sales are really performing. Which regions and product categories bring in the most revenue? Is revenue growing through the year? Do discounts lead to bigger sales? The goal was to answer these with clear visuals and turn the answers into decisions management could act on.</p>
       </section>
 
-      <section class="cs-section" id="data" style="--sc: var(--c2)">
+      <section class="cs-section" id="data">
         <h2>Data</h2>
         <ul>
           <li><b>Source:</b> a simulated retail sales dataset supplied for the Business Analytics and Intelligence module (CA1.2) of a PGDip in Business Analytics at Atlantic Technological University, Galway. It is not real commercial data.</li>
@@ -78,7 +107,7 @@
         </ul>
       </section>
 
-      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+      <section class="cs-section" id="approach">
         <h2>Approach</h2>
         <ul>
           <li>Loaded and inspected the CSV with pandas, then checked for missing values and duplicates.</li>
@@ -91,9 +120,9 @@
 )['Revenue_EUR'].sum()</code></pre>
       </section>
 
-      <section class="cs-section" id="charts" style="--sc: var(--c5); max-width:none">
+      <section class="cs-section" id="charts">
         <h2>The charts</h2>
-        <p>These six charts are redrawn in this site's colours from the project dataset. They show the same figures as the original notebook charts.</p>
+        <p>These six charts are redrawn from the project dataset. They show the same figures as the original notebook charts.</p>
         <div class="gallery">
           <figure class="shot">
             <img src="../assets/projects/retail-sales/region.png" alt="Bar chart of revenue by region: West €131,359, South €125,020, East €124,496, North €111,719" width="1200" height="750" loading="lazy">
@@ -118,7 +147,7 @@
         </div>
       </section>
 
-      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+      <section class="cs-section" id="insights">
         <h2>Insights</h2>
         <div class="insights">
           <div class="insight"><b>+32.6%</b><span>monthly revenue growth, from January to December</span></div>
@@ -131,27 +160,32 @@
         </ul>
       </section>
 
-      <section class="cs-section" id="impact" style="--sc: var(--c1)">
+      <section class="cs-section" id="impact">
         <h2>Recommendations</h2>
         <ul>
           <li><b>Investigate the North region.</b> Compare its average transaction value, product mix, pricing and discounting with the West to find out why revenue is lower.</li>
           <li><b>Review category pricing and product mix.</b> Keep Electronics well stocked and monitor demand, and look into why high Clothing volumes produce the lowest revenue.</li>
         </ul>
         <p>These are descriptive findings from simulated data. They highlight where to look next, but don't prove cause and effect or show profitability.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
-          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1/retail-sales-performance-analysis" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="../index.html#projects">More projects</a>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://github.com/GrahamOkojie1/retail-sales-performance-analysis" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="button" href="../index.html#work">Back to work</a>
         </div>
       </section>
     </article>
   </div>
+    <nav class="next-case" aria-label="Next case study">
+      <p>Next case study</p>
+      <a href="data-jobs-market.html">Data jobs market and salary analysis</a>
+    </nav>
 </main>
+  <footer class="site-footer">
+    <p>© 2026 Graham Okojie. All rights reserved.</p>
+  </footer>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Graham Okojie. All rights reserved.</span>
-    <a href="../index.html">Home</a>
-  </div>
-</footer>
+  <script src="../assets/retail-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="../assets/model.js"></script>
+  <script src="../assets/site.js"></script>
 </body>
 </html>
