@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Montara FC Recruitment Database | Graham Okojie</title>
   <meta name="description" content="Case study: a football recruitment database designed in MySQL and MongoDB, with SQL analysis of the scouting pipeline, value for money and scout ratings.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>try { var savedTheme = localStorage.getItem('site-theme'); if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme); } catch (error) {}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Montara FC Recruitment Database | Graham Okojie">
   <meta property="og:description" content="The same recruitment workflow modelled in MySQL and MongoDB, then queried to find gaps in the signing pipeline.">
@@ -14,32 +15,34 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-
-<header class="site-header">
-  <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="../index.html">
-      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="16" width="6" height="12" rx="2" fill="#FF4F6D"/><rect x="12" y="9" width="6" height="19" rx="2" fill="#FFC93C"/><rect x="22" y="3" width="6" height="25" rx="2" fill="#12B5A6"/></svg>
-      Graham Okojie
-    </a>
-    <ul class="nav-links" style="display:flex; position:static; flex-direction:row; background:none; border:0; padding:0">
-      <li><a href="../index.html#projects">All projects</a></li>
-    </ul>
+<body class="case-page">
+  <a class="skip-link" href="#case-main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="../index.html">Graham Okojie</a>
+  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="../cv.html">CV</a>
   </nav>
+  <div class="header-actions">
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false">Menu</button>
+    <button class="theme-toggle plain-button" type="button" data-theme-toggle aria-label="Switch to dark theme">Dark</button>
+  </div>
 </header>
-
-<main>
-  <section class="cs-hero">
+<main id="case-main">
+  <section class="case-hero">
     <div class="wrap">
-      <a class="back" href="../index.html#projects">← Back to projects</a>
-      <div style="margin-top:22px"><span class="eyebrow">Case study · SQL and databases</span></div>
+      <a class="back-link" href="../index.html#work">Back to work</a>
       <h1>Montara FC recruitment database</h1>
       <p class="pitch">One football recruitment workflow, designed twice: as a relational database in MySQL and as a document database in MongoDB. I then used SQL to show the recruitment team where its signing pipeline has gaps.</p>
 
-      <div class="facts">
+      <div class="case-facts">
         <div class="fact"><small>Role</small><b>Database designer and analyst</b></div>
         <div class="fact"><small>Tools</small><b>MySQL 8.4, MongoDB, SQL, mongosh</b></div>
         <div class="fact"><small>Data</small><b>35 players, 20 scouting reports, 12 shortlist entries</b></div>
@@ -49,27 +52,27 @@
   </section>
 
   <div class="wrap">
-    <div class="cs-cover"><img src="../assets/projects/montara-fc/cover.png" alt="Grouped bar chart by position of players in the pool, players scouted and players in the active pipeline. Centre back, goalkeeper and right back have nobody in the active pipeline." width="1800" height="750"></div>
+    <div class="case-cover"><img src="../assets/projects/montara-fc/cover.png" alt="Grouped bar chart by position of players in the pool, players scouted and players in the active pipeline. Centre back, goalkeeper and right back have nobody in the active pipeline." width="1800" height="750"></div>
   </div>
 
-  <div class="wrap cs-body">
+  <div class="case-layout">
     <nav class="toc" aria-label="On this page">
-      <a href="#problem" style="--tc: var(--c1)">Problem</a>
-      <a href="#data" style="--tc: var(--c2)">Data</a>
-      <a href="#approach" style="--tc: var(--c4)">Approach</a>
-      <a href="#charts" style="--tc: var(--c5)">The analysis</a>
-      <a href="#insights" style="--tc: var(--c6)">Insights</a>
-      <a href="#impact" style="--tc: var(--c1)">Recommendations</a>
+      <a href="#problem">Problem</a>
+      <a href="#data">Data</a>
+      <a href="#approach">Approach</a>
+      <a href="#charts">The analysis</a>
+      <a href="#insights">Insights</a>
+      <a href="#impact">Recommendations</a>
     </nav>
 
-    <article>
-      <section class="cs-section" id="problem" style="--sc: var(--c1)">
+    <article class="case-article">
+      <section class="cs-section" id="problem">
         <h2>Problem</h2>
         <p>Montara FC is a fictional club whose recruitment team tracks prospective signings in spreadsheets. Scouting reports, performance numbers and shortlist decisions sit in different places, so simple questions are slow to answer: who are our best-value targets, which scouts rate players differently, and which positions have nobody in the pipeline?</p>
         <p>The goal was to design a database that keeps this information consistent, compare a relational and a document design for the same workflow, and use it to answer those questions.</p>
       </section>
 
-      <section class="cs-section" id="data" style="--sc: var(--c2)">
+      <section class="cs-section" id="data">
         <h2>Data</h2>
         <ul>
           <li><b>Source:</b> educational test data built for the Database Management module of a PGDip in Business Analytics at Atlantic Technological University, Galway. Player, club and league names are real, but every rating, market value, statistic and recruitment decision is illustrative. None of it is an assessment of a real player.</li>
@@ -78,7 +81,7 @@
         </ul>
       </section>
 
-      <section class="cs-section" id="approach" style="--sc: var(--c4)">
+      <section class="cs-section" id="approach">
         <h2>Approach</h2>
         <ul>
           <li><b>Relational design in MySQL.</b> Seven tables with primary keys, foreign keys, unique constraints and CHECK constraints, so the database itself enforces the business rules.</li>
@@ -86,7 +89,7 @@
           <li><b>Migration and validation.</b> Rebuilt a clean MySQL seed from the MongoDB exports so both models hold the same records, added unique indexes and a JSON Schema validator in MongoDB, and tested insert, update and delete operations in both.</li>
           <li><b>Analysis.</b> Wrote read-only SQL queries for the recruitment team's questions: pipeline status, scouting coverage, value for money and scout calibration.</li>
         </ul>
-        <figure class="shot wide" style="margin:18px 0">
+        <figure class="shot wide">
           <img src="../assets/projects/montara-fc/model.png" alt="Side-by-side diagram. Left: seven MySQL tables (league, club, scout, player, performance, scouting report, shortlist) linked by foreign keys. Right: a MongoDB players document with embedded performance, scouting report and shortlist arrays, referencing clubs, leagues and scouts collections." width="1800" height="750" loading="lazy">
           <figcaption><b>Two models, one workflow.</b> MySQL splits the data into seven linked tables. MongoDB keeps each player's history inside one document.</figcaption>
         </figure>
@@ -99,9 +102,9 @@ GROUP BY P.Position
 ORDER BY PotentialPerEURm DESC;</code></pre>
       </section>
 
-      <section class="cs-section" id="charts" style="--sc: var(--c5); max-width:none">
+      <section class="cs-section" id="charts">
         <h2>The analysis</h2>
-        <p>These charts are drawn in this site's colours from the results of the project's SQL queries.</p>
+        <p>These charts are drawn from the results of the project's SQL queries.</p>
         <div class="gallery">
           <figure class="shot">
             <img src="../assets/projects/montara-fc/pipeline.png" alt="Horizontal bar chart of shortlist entries by status: Active 6, Under review 3, Signed 1, Rejected 1, Withdrawn 1" width="1200" height="750" loading="lazy">
@@ -118,7 +121,7 @@ ORDER BY PotentialPerEURm DESC;</code></pre>
         </div>
       </section>
 
-      <section class="cs-section" id="insights" style="--sc: var(--c6)">
+      <section class="cs-section" id="insights">
         <h2>Insights</h2>
         <div class="insights">
           <div class="insight"><b>20 of 35</b><span>targets have never been scouted</span></div>
@@ -133,7 +136,7 @@ ORDER BY PotentialPerEURm DESC;</code></pre>
         </ul>
       </section>
 
-      <section class="cs-section" id="impact" style="--sc: var(--c1)">
+      <section class="cs-section" id="impact">
         <h2>Recommendations</h2>
         <ul>
           <li><b>Scout the gap positions first.</b> Prioritise the unscouted centre backs, goalkeepers and right backs before the next window.</li>
@@ -141,20 +144,22 @@ ORDER BY PotentialPerEURm DESC;</code></pre>
           <li><b>Bring value into the shortlist meeting.</b> Add potential per €1m to the meeting pack so budget conversations start from the same numbers.</li>
         </ul>
         <p>These findings come from a small, illustrative dataset. They show how the database supports recruitment decisions, not real advice on any player.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
-          <a class="btn btn-primary" href="https://github.com/GrahamOkojie1/montara-fc-recruitment-database" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn" href="../index.html#projects">More projects</a>
+        <div class="case-actions">
+          <a class="button button-primary" href="https://github.com/GrahamOkojie1/montara-fc-recruitment-database" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="button" href="../index.html#work">Back to work</a>
         </div>
       </section>
     </article>
   </div>
+    <nav class="next-case" aria-label="Next case study">
+      <p>Next case study</p>
+      <a href="retail-sales.html">Retail sales intelligence</a>
+    </nav>
 </main>
+  <footer class="site-footer">
+    <p>© 2026 Graham Okojie. All rights reserved.</p>
+  </footer>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Graham Okojie. All rights reserved.</span>
-    <a href="../index.html">Home</a>
-  </div>
-</footer>
+  <script src="../assets/site.js"></script>
 </body>
 </html>

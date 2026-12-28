@@ -7,15 +7,19 @@ A static portfolio site (plain HTML + CSS, no build step) that deploys to GitHub
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: hero, projects, skills, about, contact |
-| `projects/case-study-template.html` | Case study template (problem, data, approach, dashboard embed, insights, impact) |
-| `assets/css/style.css` | All styling. Colours are at the top (`--c1` … `--c6`) |
-| `assets/thumbs/*.svg` | Colourful placeholder chart thumbnails (swap for screenshots of your dashboards) |
+| `index.html` | Home page: 3D sales model, projects, experience, skills, about, contact |
+| `cv.html` | The CV as a web page. Its button opens the PDF |
+| `projects/*.html` | One case study per project |
+| `assets/site.css` | All styling. Light and dark colours are at the top |
+| `assets/site.js` | Menu, light/dark switch, chart viewer and animations |
+| `assets/model.js` | The 3D sales model (uses three.js 0.160.0 from jsDelivr) |
+| `assets/retail-data.js` | Monthly revenue totals used by the model |
+| `assets/gallery-data.js` | Titles, notes and images for the larger chart view |
+| `assets/projects/` | Chart images for each project |
+| `assets/Graham-Okojie-CV.pdf` | The CV as a PDF |
 | `assets/og-image.png` | 1200×630 preview image used by LinkedIn and other link previews |
 | `LICENSE` | All rights reserved notice (no open licence) |
 | `.github/workflows/deploy.yml` | Deploys the site every time you push to `main` |
-
-Search the HTML for `EDIT:` to find everything you need to personalise.
 
 ## Copyright and protecting your work
 
@@ -51,14 +55,8 @@ matters most:
 4. Open the **Actions** tab and wait for "Deploy site to GitHub Pages" to go green (re-run it if it ran before step 3).
 5. Visit https://grahamokojie.com and add that link to your LinkedIn (Featured section and Contact info).
 
-## Replacing a placeholder project
-
-1. Copy `projects/case-study-template.html` to e.g. `projects/retail-sales.html` and fill it in.
-2. In `index.html`, update that project card: image, title, text, tool chips, result and link. Delete the `placeholder-tag` span.
-3. For the thumbnail, a 16:10 screenshot of your dashboard (e.g. 1280×800 PNG) in `assets/thumbs/` works best.
-4. To embed a live dashboard, follow the comment above the "The dashboard" section in the case study (Tableau Public, Power BI Publish to web, or Streamlit).
-
 ## Updating the site
 
-- To add a project, copy an `<article class="project">` block in `index.html` and copy `projects/case-study-template.html` for its case study.
-- To update your CV or photo, replace `assets/Graham-Okojie-CV.pdf` or `assets/photo.jpg`.
+- To add a project, copy an `<article class="project">` block in `index.html`, add its charts to `assets/projects/` and `assets/gallery-data.js`, and copy an existing page in `projects/` for its case study.
+- To update your CV, replace `assets/Graham-Okojie-CV.pdf` and make the same changes in `cv.html`.
+- To update your photo, replace `assets/photo.jpg`.
